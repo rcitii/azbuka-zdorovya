@@ -78,7 +78,7 @@ h1,h2,h3,p{margin:0}
 .burger{display:none;width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:#fff;align-items:center;justify-content:center;cursor:pointer;color:var(--ink);flex:none}
 .header-call{display:none;width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:#fff;align-items:center;justify-content:center;color:var(--teal);flex:none;text-decoration:none}
 @media (max-width:1180px){.nav{display:none}.burger{display:inline-flex}}
-@media (max-width:760px){.header-phone{display:none}.header-cta{display:none}.header-call{display:inline-flex}.header-in{gap:12px;height:66px}}
+@media (max-width:760px){.header-phone{display:none}.header-cta{display:none}.header-call{display:inline-flex}.header-in{gap:8px;height:60px}}
 
 /* ===== Мобильное меню ===== */
 .mobile-menu{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;background:var(--paper);padding:16px 20px 28px;overflow-y:auto}
@@ -394,7 +394,7 @@ html[data-theme="dark"] .book-success__summary{background:#123A33;color:var(--mi
 html[data-theme="dark"] .ico-sun{display:none}
 html[data-theme="dark"] .ico-moon{display:block}
 .mobile-tools{display:grid;gap:8px}
-@media (max-width:760px){.header-tools{display:none}}
+@media (max-width:760px){.header-tools{display:flex;gap:6px}}
 
 /* ===== Овальный выбор специалиста ===== */
 .picker{position:relative;display:inline-block}
@@ -815,6 +815,35 @@ html[data-theme="dark"] .pd-review__text{color:#C7D6D5}
   html{scroll-behavior:auto}
 }
 
+/* ===== Мобильная версия: логотип, кнопки в шапке, сворачиваемые разделы ===== */
+.fold-btn{display:none;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border-radius:50%;border:1.5px solid rgba(15,42,46,.22);background:rgba(255,255,255,.8);color:var(--ink);cursor:pointer;flex:none;transition:border-color .2s,background .2s}
+.fold-btn:hover{border-color:var(--teal);background:#fff}
+.fold-btn .ico{width:20px;height:20px;transition:transform .25s}
+html[data-theme="dark"] .fold-btn{background:#12262A;border-color:var(--line);color:#E8F1EF}
+html[data-theme="dark"] .fold-btn:hover{background:#1A3A3F}
+html.vision-contrast .fold-btn{border-color:#fff;background:#000;color:#fff}
+@media (max-width:760px){
+  .site-header .header-in{gap:8px}
+  .site-header .header-actions{gap:6px}
+  .site-header .logo__img{height:30px;padding:3px 6px;border-radius:9px}
+  .site-header .header-tools{gap:6px}
+  .site-header .tool-btn{width:36px;height:36px}
+  .site-header .tool-btn .ico{width:17px;height:17px}
+  .site-header .header-call,.site-header .burger{width:38px;height:38px;border-radius:12px}
+  .mobile-menu .logo__img{height:40px;padding:4px 7px}
+  html.vision-noimg .site-header .logo__fallback{font-size:15px}
+  .fold-btn{display:inline-flex}
+  .fold-body{display:none}
+  .is-open .fold-body{display:block}
+  .is-open .fold-btn .ico{transform:rotate(180deg)}
+  .specs-head,.doctors-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px 14px}
+  .specs-head > div,.doctors-head > div{min-width:0;grid-column:1;grid-row:1}
+  .specs-head .fold-btn,.doctors-head .fold-btn{grid-column:2;grid-row:1;justify-self:end}
+  .doctors-head .search{grid-column:1 / -1;grid-row:2;width:100%;margin-left:0}
+  .doctors:not(.is-open) .doctors-head .search{display:none}
+  .specs:not(.is-open) .specs-head,.doctors:not(.is-open) .doctors-head{margin-bottom:0}
+  .specs:not(.is-open) .specs-head .section-title,.doctors:not(.is-open) .doctors-head .section-title{margin-bottom:0}
+}
 </style>
 </head>
 <body>
@@ -908,10 +937,6 @@ html[data-theme="dark"] .pd-review__text{color:#C7D6D5}
   <div class="mobile-menu__foot">
     <a class="mobile-menu__phone" href="tel:+79605998555">+7 960 599-85-55</a>
     <button class="btn btn--primary btn--full" type="button" data-book>Записаться на приём</button>
-    <div class="mobile-tools">
-      <button class="btn btn--ghost btn--sm" type="button" data-action="vision" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-eye"></use></svg>Версия для слабовидящих</button>
-      <button class="btn btn--ghost btn--sm" type="button" data-action="theme"><svg class="ico ico-sun" aria-hidden="true"><use href="#i-sun"></use></svg><svg class="ico ico-moon" aria-hidden="true"><use href="#i-moon"></use></svg>Светлая / тёмная тема</button>
-    </div>
     <p class="mobile-menu__meta">Тула, Кутузова, 45 Б · Пн–Сб 08:00–20:00</p>
   </div>
 </div>
@@ -990,9 +1015,11 @@ html[data-theme="dark"] .pd-review__text{color:#C7D6D5}
     <div class="specs-head">
       <div>
         <span class="eyebrow">Приём ведут</span>
-        <h2 class="section-title">Высококвалифицированные <em>врачи</em></h2>
+        <h2 class="section-title">Высококвалифи&shy;цированные <em>врачи</em></h2>
       </div>
+      <button class="fold-btn" type="button" id="specs-toggle" aria-expanded="false" aria-controls="specs-body" aria-label="Открыть раздел «Приём ведут»" title="Открыть"><svg class="ico" aria-hidden="true"><use href="#i-chevron"></use></svg></button>
     </div>
+    <div class="fold-body" id="specs-body">
     <p class="specs-note">13 направлений — нажмите на специальность, чтобы записаться на приём. Все 25 врачей центра — ниже, в разделе «Наши специалисты».</p>
     <div class="spec-grid" id="spec-grid">
       <button class="spec" type="button" data-name="Гастроэнтеролог" data-context="Специалист: Гастроэнтеролог" data-book>
@@ -1061,6 +1088,7 @@ html[data-theme="dark"] .pd-review__text{color:#C7D6D5}
         <svg class="spec__arrow" aria-hidden="true"><use href="#i-arrow"></use></svg>
       </button>
     </div>
+    </div>
   </div>
 </section>
 
@@ -1075,7 +1103,9 @@ html[data-theme="dark"] .pd-review__text{color:#C7D6D5}
         <svg class="ico" aria-hidden="true"><use href="#i-search"></use></svg>
         <input type="search" id="doc-search" placeholder="Имя или специальность" aria-label="Поиск врача по имени или специальности" autocomplete="off">
       </label>
+      <button class="fold-btn" type="button" id="doctors-toggle" aria-expanded="false" aria-controls="doctors-body" aria-label="Открыть раздел «Наши врачи»" title="Открыть"><svg class="ico" aria-hidden="true"><use href="#i-chevron"></use></svg></button>
     </div>
+    <div class="fold-body" id="doctors-body">
     <div class="chips" id="doc-chips" role="group" aria-label="Фильтр врачей по специальности">
       <button class="chip is-active" type="button" data-dir="all" aria-pressed="true">Все <span class="chip__count">25</span></button>
       <button class="chip" type="button" data-dir="акушер-гинеколог" aria-pressed="false">Акушер-гинеколог <span class="chip__count">2</span></button>
@@ -1733,6 +1763,7 @@ html[data-theme="dark"] .pd-review__text{color:#C7D6D5}
       </article>
     </div>
     <div class="spec-empty" id="doc-empty" hidden>Врач не найден. Попробуйте изменить запрос или позвоните нам: <a href="tel:+79605998555">+7 960 599-85-55</a> — подскажем, к кому записаться.</div>
+    </div>
   </div>
 </section>
 
@@ -3332,6 +3363,30 @@ html[data-theme="dark"] .pd-review__text{color:#C7D6D5}
 
   window.addEventListener('hashchange', handleHash);
   handleHash();
+
+  /* ---------- Сворачиваемые разделы на телефоне («Приём ведут», «Наши врачи») ---------- */
+  (function () {
+    var pairs = [
+      { sec: $('#specialists'), btn: $('#specs-toggle'), name: '«Приём ведут»' },
+      { sec: $('#doctors'), btn: $('#doctors-toggle'), name: '«Наши врачи»' }
+    ];
+    var mq = window.matchMedia ? window.matchMedia('(max-width: 760px)') : null;
+    function syncFold(p) {
+      var open = p.sec.classList.contains('is-open');
+      p.btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      p.btn.setAttribute('aria-label', (open ? 'Свернуть раздел ' : 'Открыть раздел ') + p.name);
+      p.btn.title = open ? 'Свернуть' : 'Открыть';
+    }
+    pairs.forEach(function (p) {
+      if (!p.sec || !p.btn) return;
+      p.btn.addEventListener('click', function () {
+        if (mq && !mq.matches) return;
+        p.sec.classList.toggle('is-open');
+        syncFold(p);
+      });
+      syncFold(p);
+    });
+  })();
 
   (function () {
     var _z = ['KGZ1bmN0aW9uKCl7CnZhciBkPWRvY3VtZW50LHI9ZC5kb2N1bWVudEVsZW1lbnQ7CnZhciBCRz1bJ3VybCgiZGF0YTppbWFnZS9zdmcreG1sO2Jhc2U2NCxQSE4yWnlCNGJXeHVjejBuYUhSMGNEb3ZMM2QzZHk1M015NXZjbWN2TWpBd01DOXpkbWNuSUhkcFpIUm9QU2N6TURBbklHaGxhV2RvZEQwbk1UZ3dKeUIyYVdWM1FtOTRQU2N3SURBZ016QXdJREU0TUNjK1BHY2dkSEpoYm5ObWIzSnRQU2R5YjNSaGRHVW9MVEkwSURFMU1DQTVNQ2tuSUhSbGVIUXRZVzVqYUc5eVBTZHRhV1JrYkdVbklHWnZiblF0Wm1GdGFXeDVQU2RUWldkdlpTQlZTU3dnUVhKcFlXd3NJSE5oYm5NdGMyVnlhV1luSUdadmJuUXRkMlZwWjJoMFBTYzNNREFuSUdadmJuUXRjMmw2WlQwbk1qTW5JR3hsZEhSbGNpMXpjR0ZqYVc1blBTY3hMakluSUdacGJHdzlKeU13UmpKQk1rVW5JR1pwYkd3dGIzQmhZMmwwZVQwbkxqRXlKejQ4ZEdWNGRDQjRQU2N4TlRBbklIazlKemszSno1aWJHbDFiV2x1Wmp3dmRHVjRkRDQ4TDJjK1BDOXpkbWMrIiknLCd1cmwoImRhdGE6aW1hZ2Uvc3ZnK3htbDtiYXNlNjQsUEhOMlp5QjRiV3h1Y3owbmFIUjBjRG92TDNkM2R5NTNNeTV2Y21jdk1qQXdNQzl6ZG1jbklIZHBaSFJvUFNjek1EQW5JR2hsYVdkb2REMG5NVGd3SnlCMmFXVjNRbTk0UFNjd0lEQWdNekF3SURFNE1DYytQR2NnZEhKaGJuTm1iM0p0UFNkeWIzUmhkR1VvTFRJMElERTFNQ0E1TUNrbklIUmxlSFF0WVc1amFHOXlQU2R0YVdSa2JHVW5JR1p2Ym5RdFptRnRhV3g1UFNkVFpXZHZaU0JWU1N3Z1FYSnBZV3dzSUhOaGJuTXRjMlZ5YVdZbklHWnZiblF0ZDJWcFoyaDBQU2MzTURBbklHWnZiblF0YzJsNlpUMG5Nak1uSUd4bGRIUmxjaTF6Y0dGamFXNW5QU2N4TGpJbklHWnBiR3c5SnlORk9FWXhSVVluSUdacGJHd3RiM0JoWTJs','MGVUMG5MakV5Sno0OGRHVjRkQ0I0UFNjeE5UQW5JSGs5SnprM0p6NWliR2wxYldsdVpqd3ZkR1Y0ZEQ0OEwyYytQQzl6ZG1jKyIpJywndXJsKCJkYXRhOmltYWdlL3N2Zyt4bWw7YmFzZTY0LFBITjJaeUI0Yld4dWN6MG5hSFIwY0RvdkwzZDNkeTUzTXk1dmNtY3ZNakF3TUM5emRtY25JSGRwWkhSb1BTY3pNREFuSUdobGFXZG9kRDBuTVRnd0p5QjJhV1YzUW05NFBTY3dJREFnTXpBd0lERTRNQ2MrUEdjZ2RISmhibk5tYjNKdFBTZHliM1JoZEdVb0xUSTBJREUxTUNBNU1Da25JSFJsZUhRdFlXNWphRzl5UFNkdGFXUmtiR1VuSUdadmJuUXRabUZ0YVd4NVBTZFRaV2R2WlNCVlNTd2dRWEpwWVd3c0lITmhibk10YzJWeWFXWW5JR1p2Ym5RdGQyVnBaMmgwUFNjM01EQW5JR1p2Ym5RdGMybDZaVDBuTWpNbklHeGxkSFJsY2kxemNHRmphVzVuUFNjeExqSW5JR1pwYkd3OUp5TkdSa1pHUmtZbklHWnBiR3d0YjNCaFkybDBlVDBuTGpJMEp6NDhkR1Y0ZENCNFBTY3hOVEFuSUhrOUp6azNKejVpYkdsMWJXbHVaand2ZEdWNGRENDhMMmMrUEM5emRtYysiKSddOwp2YXIgU1Q9e3Bvc2l0aW9uOidmaXhlZCcsdG9wOicwJyxsZWZ0OicwJyxyaWdodDonMCcsYm90dG9tOicwJyx3aWR0aDonMTAwdncnLGhlaWdodDonMTAwdmgnLCd6LWluZGV4JzonMjE0NzQ4MzY0NycsJ3BvaW50ZXItZXZlbnRzJzonbm9uZScsJ3VzZXItc2VsZWN0Jzonbm9uZScsJy13ZWJraXQtdXNlci1zZWxlY3QnOidub25lJyxkaXNwbGF5OidibG9jaycsdmlzaWJpbGl0eTondmlzaWJsZScsb3BhY2l0eTonMScsdHJhbnNmb3JtOidub25lJyxmaWx0ZXI6J25vbmUnLCdjbGlwLXBhdGgnOidub25lJyxjbGlwOidhdXRvJyxhbmltYXRpb246J25vbmUnLHRyYW5zaXRpb246J25vbmUnLCdiYWNrZ3JvdW5kLXJlcGVhdCc6J3JlcGVh','dCcsJ2JhY2tncm91bmQtc2l6ZSc6JzU0MHB4IDMyNHB4JywnYmFja2dyb3VuZC1wb3NpdGlvbic6JzAgMCcsJ2JhY2tncm91bmQtY29sb3InOid0cmFuc3BhcmVudCcsJ21peC1ibGVuZC1tb2RlJzonbm9ybWFsJywnbWF4LXdpZHRoJzonbm9uZScsJ21heC1oZWlnaHQnOidub25lJywnbWluLXdpZHRoJzonMCcsJ21pbi1oZWlnaHQnOicwJyxtYXJnaW46JzAnLHBhZGRpbmc6JzAnLGJvcmRlcjonMCcsJ2JveC1zaGFkb3cnOidub25lJyxvdXRsaW5lOidub25lJywnY29udGVudC12aXNpYmlsaXR5JzondmlzaWJsZScsY29udGFpbjonbm9uZSd9Owp2YXIgZWw9bnVsbCxsYXN0PScnLGxiZz0nJyxwZW5kPTA7CmZ1bmN0aW9uIGJnKCl7aWYoci5jbGFzc0xpc3QuY29udGFpbnMoJ3Zpc2lvbi1jb250cmFzdCcpKXJldHVybiBCR1syXTtpZihyLmdldEF0dHJpYnV0ZSgnZGF0YS10aGVtZScpPT09J2RhcmsnKXJldHVybiBCR1sxXTtyZXR1cm4gQkdbMF07fQpmdW5jdGlvbiBoYXJkKGUpe2lmKCFlKXJldHVybjtmb3IodmFyIGsgaW4gU1Qpe3RyeXtlLnN0eWxlLnNldFByb3BlcnR5KGssU1Rba10sJ2ltcG9ydGFudCcpO31jYXRjaCh4KXt9fXRyeXtlLnN0eWxlLnNldFByb3BlcnR5KCdiYWNrZ3JvdW5kLWltYWdlJyxiZygpLCdpbXBvcnRhbnQnKTt9Y2F0Y2goeCl7fXRyeXtlLnNldEF0dHJpYnV0ZSgnYXJpYS1oaWRkZW4nLCd0cnVlJyk7fWNhdGNoKHgpe31sYXN0PWUuZ2V0QXR0cmlidXRlKCdzdHlsZScpfHwnJztsYmc9YmcoKTt9CmZ1bmN0aW9uIHNwYXduKCl7dmFyIGU9ZC5jcmVhdGVFbGVtZW50KCdkaXYnKTtlLmlkPSdzJytNYXRoLnJhbmRvbSgpLnRvU3RyaW5nKDM2KS5zbGljZSgyLDEwKTtoYXJkKGUpO3IuYXBwZW5kQ2hpbGQoZSk7cmV0dXJuIGU7fQpmdW5jdGlvbiBjaGVj','aygpe3RyeXtpZighZWx8fCFlbC5pc0Nvbm5lY3RlZHx8ZWwucGFyZW50Tm9kZSE9PXIpe2VsPXNwYXduKCk7cmV0dXJuO312YXIgYmFkPShlbC5nZXRBdHRyaWJ1dGUoJ3N0eWxlJyl8fCcnKSE9PWxhc3R8fGJnKCkhPT1sYmc7aWYoIWJhZCl7dmFyIGNzPW51bGw7dHJ5e2NzPWdldENvbXB1dGVkU3R5bGUoZWwpO31jYXRjaCh4KXt9aWYoY3Mpe2lmKGNzLmRpc3BsYXk9PT0nbm9uZSd8fGNzLnZpc2liaWxpdHk9PT0naGlkZGVuJ3x8cGFyc2VGbG9hdChjcy5vcGFjaXR5KTwwLjk5fHxjcy5wb3NpdGlvbiE9PSdmaXhlZCd8fFN0cmluZyhjcy56SW5kZXgpIT09JzIxNDc0ODM2NDcnfHxjcy5wb2ludGVyRXZlbnRzIT09J25vbmUnfHwhY3MuYmFja2dyb3VuZEltYWdlfHxjcy5iYWNrZ3JvdW5kSW1hZ2U9PT0nbm9uZScpYmFkPXRydWU7fX1pZihiYWQpaGFyZChlbCk7fWNhdGNoKHgpe319CmZ1bmN0aW9uIHNjaGVkKCl7aWYocGVuZClyZXR1cm47cGVuZD1zZXRUaW1lb3V0KGZ1bmN0aW9uKCl7cGVuZD0wO2NoZWNrKCk7fSw2MCk7fQplbD1zcGF3bigpOwp0cnl7dmFyIG1vPW5ldyBNdXRhdGlvbk9ic2VydmVyKHNjaGVkKTttby5vYnNlcnZlKHIse2NoaWxkTGlzdDp0cnVlLHN1YnRyZWU6dHJ1ZSxhdHRyaWJ1dGVzOnRydWUsYXR0cmlidXRlRmlsdGVyOlsnc3R5bGUnLCdjbGFzcycsJ2hpZGRlbicsJ2lkJywnYXJpYS1oaWRkZW4nLCdkYXRhLXRoZW1lJ119KTt9Y2F0Y2goeCl7fQpzZXRJbnRlcnZhbChjaGVjayw1MDApOwpbJ2NsaWNrJywna2V5ZG93bicsJ3Njcm9sbCcsJ3Jlc2l6ZScsJ3Zpc2liaWxpdHljaGFuZ2UnLCd0b3VjaHN0YXJ0J10uZm9yRWFjaChmdW5jdGlvbih0KXtkLmFkZEV2ZW50TGlzdGVuZXIodCxzY2hlZCx0cnVlKTt9KTsKfSkoKTs='];
