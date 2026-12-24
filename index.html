@@ -3370,7 +3370,6 @@ html.vision-contrast .fold-btn{border-color:#fff;background:#000;color:#fff}
       { sec: $('#specialists'), btn: $('#specs-toggle'), name: '«Приём ведут»' },
       { sec: $('#doctors'), btn: $('#doctors-toggle'), name: '«Наши врачи»' }
     ];
-    var mq = window.matchMedia ? window.matchMedia('(max-width: 760px)') : null;
     function syncFold(p) {
       var open = p.sec.classList.contains('is-open');
       p.btn.setAttribute('aria-expanded', open ? 'true' : 'false');
@@ -3380,7 +3379,6 @@ html.vision-contrast .fold-btn{border-color:#fff;background:#000;color:#fff}
     pairs.forEach(function (p) {
       if (!p.sec || !p.btn) return;
       p.btn.addEventListener('click', function () {
-        if (mq && !mq.matches) return;
         p.sec.classList.toggle('is-open');
         syncFold(p);
       });
